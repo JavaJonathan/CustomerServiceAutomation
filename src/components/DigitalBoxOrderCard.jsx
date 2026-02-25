@@ -13,10 +13,10 @@ function cleanTitle(title) {
 }
 
 const STATUS_CONFIG = {
-  shipped_digital:   { label: 'Shipped',                          color: '#10b981' },
-  in_stock:          { label: 'Unshipped - In Stock',             color: '#8b5cf6' },
-  awaiting_digital:  { label: 'Awaiting Shipment in Digital Box', color: '#3b82f6' },
-  cancelled_digital: { label: 'Cancelled',                        color: '#ef4444' },
+  shipped_digital:   { label: 'Shipped',                                          color: '#10b981' },
+  in_stock:          { label: 'Awaiting Shipment in Digital Box - In Stock',      color: '#8b5cf6' },
+  awaiting_digital:  { label: 'Awaiting Shipment in Digital Box - Out of Stock',  color: '#3b82f6' },
+  cancelled_digital: { label: 'Cancelled',                                        color: '#ef4444' },
 };
 
 export default function DigitalBoxOrderCard({ entry, status }) {

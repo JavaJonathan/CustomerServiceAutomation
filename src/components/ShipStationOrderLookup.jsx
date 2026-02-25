@@ -33,7 +33,7 @@ function ItemStatusBadge({ sku, inStockSkus, poSkus, orderIsAwaiting }) {
   if (inStockSkus && normalizedSku && inStockSkus.has(normalizedSku)) {
     return (
       <span className={styles.itemStatusBadge} style={{ backgroundColor: '#8b5cf6' }}>
-        Unshipped - In Stock
+        Awaiting Shipment in Digital Box - In Stock
       </span>
     );
   }

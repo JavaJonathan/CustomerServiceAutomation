@@ -18,15 +18,19 @@ function findInList(list, orderNumber) {
   ) ?? null;
 }
 
-// Check whether any SKU in the matched order entry exists in the In Stock CSV.
+// Check whether any SKU in the In Stock CSV appears within the title of any item in the order.
 function isAnyItemInStock(matchedEntry) {
   try {
     const inStockSkus = loadSkuSet(IN_STOCK_STORAGE_KEY);
     if (!inStockSkus || inStockSkus.size === 0) return false;
 
     return matchedEntry.FileContents.some((fc) => {
-      const sku = fc.SKU?.trim().toLowerCase();
-      return sku && inStockSkus.has(sku);
+      const title = fc.Title?.trim().toLowerCase();
+      if (!title) return false;
+      for (const sku of inStockSkus) {
+        if (title.includes(sku)) return true;
+      }
+      return false;
     });
   } catch {
     return false;
@@ -52,9 +56,9 @@ function lookupInJson(orderNumber) {
     const awaitingMatch = findInList(data.Orders, orderNumber);
     if (awaitingMatch) {
       if (isAnyItemInStock(awaitingMatch)) {
-        return { status: 'in_stock', label: 'Unshipped - In Stock', color: '#8b5cf6', entry: awaitingMatch };
+        return { status: 'in_stock', label: 'Awaiting Shipment in Digital Box - In Stock', color: '#8b5cf6', entry: awaitingMatch };
       }
-      return { status: 'awaiting_digital', label: 'Awaiting Shipment in Digital Box', color: '#3b82f6', entry: awaitingMatch };
+      return { status: 'awaiting_digital', label: 'Awaiting Shipment in Digital Box - Out of Stock', color: '#3b82f6', entry: awaitingMatch };
     }
 
     const cancelledMatch = findInList(data.CancelledOrders, orderNumber);
